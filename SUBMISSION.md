@@ -2,7 +2,7 @@
 **Candidate Name:** Yash Srivastava  
 **Institution & Roll Identifier:** VIT BHOPAL UNIVERSITY (23BAI10937)  
 **GitHub Repository Link:** https://github.com/Yash-2808/Autonomous-Portfolio-Management-System.git  
-**Target Commit Hash:** [Exact 7-to-40 character SHA]
+**Target Commit Hash:** b531eed29bd2540809119e13e59740d8390306c9
 
 ---
 
