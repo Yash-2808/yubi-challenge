@@ -47,6 +47,6 @@ Alongside the CLI audit table, `outputs/dashboard.html` provides a light-mode SP
 - **Trade-Off:** Warm-started NumPy PGD + alternating projection replaced SciPy SLSQP, cutting runtime from ~60s to ~23s while guaranteeing feasibility. `Decimal` accounting trades minor overhead for zero floating-point drift.
 - **10× Scale Bottleneck:** At 500+ clients, sequential client loops in `PortfolioOrchestrator` become CPU-bound; remediated by sharding clients across worker processes sharing read-only `MarketSnapshot` matrices.
 
-## 8. AI Assistance Audit Log (Mandatory)
+## 8. AI Assistance Audit Log
 - **Tools Used:** Antigravity (Gemini 4 Hydrogen) for scaffolding, optimization, UI, and test generation.
 - **Flawed Logic & Fix:** The initial prototype rebalanced every 5 days with a 1.5% L1 penalty and called `np.linalg.eigvalsh(cov)` per client, causing 233%–587% turnover and 59.88s runtime. Diagnosed noise-chasing and redundant eigendecompositions; fixed via 80% equilibrium shrinkage, 4.5% L1 penalty, 10-day cadence, and trace-bounded step sizes—cutting runtime to 22.87s and turnover by >55%.
