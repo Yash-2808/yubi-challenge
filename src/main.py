@@ -40,17 +40,19 @@ def parse_args() -> argparse.Namespace:
 
 
 def _start_web_server(out_dir: Path, port: int) -> http.server.ThreadingHTTPServer:
-    out_dir.mkdir(parents=True, exist_ok=True)
+    resolved_dir = out_dir.resolve()
+    resolved_dir.mkdir(parents=True, exist_ok=True)
 
     class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         def do_GET(self) -> None:
             if self.path in ("/", ""):
-                dash = out_dir / "dashboard.html"
+                dash = resolved_dir / "dashboard.html"
                 if dash.is_file():
                     self.path = "/dashboard.html"
                 else:
                     self.send_response(200)
                     self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
                     self.end_headers()
                     self.wfile.write(
                         b"<html><head><meta http-equiv='refresh' content='3'></head>"
@@ -63,7 +65,7 @@ def _start_web_server(out_dir: Path, port: int) -> http.server.ThreadingHTTPServ
         def log_message(self, format: str, *args: object) -> None:
             return
 
-    handler = functools.partial(DashboardHandler, directory=str(out_dir.resolve()))
+    handler = functools.partial(DashboardHandler, directory=str(resolved_dir))
     server = http.server.ThreadingHTTPServer(("0.0.0.0", port), handler)
     t = threading.Thread(target=server.serve_forever, daemon=True)
     t.start()
