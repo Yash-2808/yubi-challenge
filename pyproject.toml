@@ -9,7 +9,7 @@ description = "Multi-agent autonomous portfolio management system across 50 clie
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "numpy==2.4.0",
+    "numpy==2.4.1",
     "pandas==2.3.3",
     "scipy==1.16.3",
     "pydantic==2.13.4",
