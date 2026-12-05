@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==80.10.1", "wheel==0.46.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yubi-autonomous-pms"
+version = "1.0.0"
+description = "Multi-agent autonomous portfolio management system across 50 client accounts over a 2-year horizon with zero compliance breaches."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.4.0",
+    "pandas==2.3.3",
+    "scipy==1.16.3",
+    "pydantic==2.13.4",
+    "rich==14.2.0",
+]
+
+[project.scripts]
+yubi-pms = "src.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
