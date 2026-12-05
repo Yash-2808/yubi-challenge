@@ -1,6 +1,11 @@
 from __future__ import annotations
 
 import argparse
+import functools
+import http.server
+import os
+import threading
+from pathlib import Path
 import pandas as pd
 
 from src.engine.orchestrator import PortfolioOrchestrator
@@ -30,11 +35,49 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--out-dir", type=str, default="outputs", help="Output directory for reports")
     parser.add_argument("--quiet", action="store_true", help="Suppress terminal dashboard")
+    parser.add_argument("--serve", action="store_true", help="Serve outputs/dashboard.html on 0.0.0.0:$PORT")
     return parser.parse_args()
+
+
+def _start_web_server(out_dir: Path, port: int) -> http.server.ThreadingHTTPServer:
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    class DashboardHandler(http.server.SimpleHTTPRequestHandler):
+        def do_GET(self) -> None:
+            if self.path in ("/", ""):
+                dash = out_dir / "dashboard.html"
+                if dash.is_file():
+                    self.path = "/dashboard.html"
+                else:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.end_headers()
+                    self.wfile.write(
+                        b"<html><head><meta http-equiv='refresh' content='3'></head>"
+                        b"<body style='font-family:sans-serif;padding:40px;'>"
+                        b"<h3>Running 50-client portfolio simulation...</h3></body></html>"
+                    )
+                    return
+            super().do_GET()
+
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    handler = functools.partial(DashboardHandler, directory=str(out_dir.resolve()))
+    server = http.server.ThreadingHTTPServer(("0.0.0.0", port), handler)
+    t = threading.Thread(target=server.serve_forever, daemon=True)
+    t.start()
+    print(f"Serving dashboard on http://0.0.0.0:{port}/")
+    return server
 
 
 def main() -> int:
     args = parse_args()
+    out_dir = Path(args.out_dir)
+    server = None
+    if args.serve:
+        port = int(os.environ.get("PORT", "8080"))
+        server = _start_web_server(out_dir, port)
     assets = default_universe()
     clients = generate_clients(num_clients=args.clients, assets=assets, seed=args.seed)
 
@@ -60,6 +103,9 @@ def main() -> int:
 
     if result.compliance_breaches_eod > 0 or result.unsuitable_trades > 0:
         return 1
+
+    if server is not None:
+        threading.Event().wait()
     return 0
 
 
