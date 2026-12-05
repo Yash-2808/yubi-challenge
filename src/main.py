@@ -75,7 +75,7 @@ def main() -> int:
     args = parse_args()
     out_dir = Path(args.out_dir)
     server = None
-    if args.serve:
+    if args.serve or os.environ.get("RENDER", "").lower() == "true":
         port = int(os.environ.get("PORT", "8080"))
         server = _start_web_server(out_dir, port)
     assets = default_universe()
