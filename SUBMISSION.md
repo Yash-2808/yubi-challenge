@@ -1,7 +1,7 @@
 **Submission Header:** Problem 5 — Autonomous Portfolio Management System  
 **Candidate Name:** Yash Srivastava  
 **Institution & Roll Identifier:** VIT BHOPAL UNIVERSITY (23BAI10937)  
-**GitHub Repository Link:** https://github.com/Yash-2808/Autonomous-Portfolio-Management-System.git  
+**GitHub Repository Link:** https://github.com/Yash-2808/yubi-challenge.git  
 **Target Commit Hash:** b531eed29bd2540809119e13e59740d8390306c9
 
 ---
