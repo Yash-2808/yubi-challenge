@@ -1,6 +1,6 @@
 **Submission Header:** Problem 5 — Autonomous Portfolio Management System  
-**Candidate Name:** [Full Name]  
-**Institution & Roll Identifier:** [College Name | Roll Number]  
+**Candidate Name:** Yash Srivastava  
+**Institution & Roll Identifier:** VIT BHOPAL UNIVERSITY (23BAI10937)  
 **GitHub Repository Link:** https://github.com/Yash-2808/Autonomous-Portfolio-Management-System.git  
 **Target Commit Hash:** [Exact 7-to-40 character SHA]
 
