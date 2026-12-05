@@ -16,6 +16,14 @@ Enterprise-grade multi-agent asset management engine executing continuous, suita
 4. **`ComplianceGatekeeperAgent`** (`src/agents/compliance_agent.py`): Zero-trust hard-veto kernel enforcing Rules `R1`–`R7` (ESG/restricted exclusions, single-name & sector caps, cash floor, ex-ante volatility ceiling, wash-sale/turnover limits, zero shorts/overdrafts) plus passive shock auto-remediation.
 5. **`ExecutionAgent`** (`src/agents/execution_agent.py`): Executes `SELL`-first batches with 10% ADV participation caps, square-root market impact, half-spread, and atomic cash settlement into `ClientLedger`.
 
+### Daily Execution Flow
+1. **Market Ingestion:** Stream daily prices, returns, ADV, and spreads (`MarketSimulator` or external `--market-csv`).
+2. **Regime & Covariance Update:** `MarketIntelAgent` updates rolling EWMA/prior $\mu_t$, Ledoit-Wolf $\Sigma_t$, and regime risk multiplier.
+3. **Suitability & Cushion Check:** `SuitabilityAgent` computes each client's eligible universe and CPPI drawdown risk budget.
+4. **Passive Breach Remediation:** `ComplianceGatekeeperAgent` audits opening holdings; any market-shock breach triggers immediate `PASSIVE_REMEDIATION` sells.
+5. **Rebalance & Hard-Veto Gate:** On rebalance days, `QuantitativeAlphaAgent` proposes drift-gated orders; `ComplianceGatekeeperAgent` vetoes/clips any rule `R1`–`R7` violation.
+6. **Atomic Settlement & EOD Audit:** `ExecutionAgent` settles `SELL`-first fills into the `Decimal` `ClientLedger`, followed by strict EOD invariant verification.
+
 ---
 
 ## One-Command Execution
